@@ -2427,7 +2427,9 @@ class NewsletterForm extends HTMLFormElement {
   init() {
     const liveUrl = window.location.href;
     const result = liveUrl.includes('form_type=customer');
-    const inputVal = this.querySelector('[id*="NewsletterForm"]').value.length;
+    // Fix: custom forms (e.g. email-capture) use other input ids; don't throw when the input isn't found.
+    const input = this.querySelector('[id*="NewsletterForm"]') || this.querySelector('input[type="email"]');
+    const inputVal = input ? input.value.length : 0;
     const messageElement = this.querySelector(this.selectors.subscribedMessage);
 
     if (result && inputVal != 0 && messageElement) {

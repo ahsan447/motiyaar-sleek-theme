@@ -39,7 +39,7 @@
       {% endif %}
       grab_price: {{ variant.price | divided_by: 4 | money_with_currency | replace: '.00', '' | json  }},
       atom_price: {{ variant.price | divided_by: 3 | money_with_currency | replace: '.00', '' | json  }},
-      notice: {% if variant.metafields.custom.pre_order_notice %}'{{variant.metafields.custom.pre_order_notice|html}}'{% else %}null{% endif %}
+      notice: {% if variant.metafields.custom.pre_order_notice %}{{ variant.metafields.custom.pre_order_notice.value | json }}{% else %}null{% endif %}
     }{% unless forloop.last %}, {% endunless %}
     {% endfor %}
   ]

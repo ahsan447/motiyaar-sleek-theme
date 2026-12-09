@@ -29,10 +29,22 @@
 
   assign loading = 'lazy'
   assign fetchpriority = 'low'
+  assign is_priority = false
 
   if position < desktop_columns
     assign loading = 'eager'
     assign fetchpriority = 'high'
+  endif
+
+  # Perf: when the gallery opens on a variant image, load that image first and show it without the fade-in.
+  if priority_media_id != blank
+    if media.id == priority_media_id
+      assign loading = 'eager'
+      assign fetchpriority = 'high'
+      assign is_priority = true
+    elsif position < desktop_columns
+      assign fetchpriority = 'auto'
+    endif
   endif
 -%}
 {%- capture sizes -%}
@@ -116,16 +128,28 @@
         -%}
       {%- else -%}
         <motion-element data-motion="zoom-out-sm" class="product__media media-wrapper">
-          {{
-            media.preview_image
-            | image_url: width: 1946
-            | image_tag:
-              is: 'image-lazy',
-              loading: loading,
-              fetchpriority: fetchpriority,
-              sizes: sizes,
-              widths: '400, 620, 690, 810, 980, 1240, 1380, 1620, 1960'
-          }}
+          {%- if is_priority -%}
+            {{
+              media.preview_image
+              | image_url: width: 1946
+              | image_tag:
+                loading: loading,
+                fetchpriority: fetchpriority,
+                sizes: sizes,
+                widths: '400, 620, 690, 810, 980, 1240, 1380, 1620, 1960'
+            }}
+          {%- else -%}
+            {{
+              media.preview_image
+              | image_url: width: 1946
+              | image_tag:
+                is: 'image-lazy',
+                loading: loading,
+                fetchpriority: fetchpriority,
+                sizes: sizes,
+                widths: '400, 620, 690, 810, 980, 1240, 1380, 1620, 1960'
+            }}
+          {%- endif -%}
         </motion-element>
         {%- if enable_image_zoom -%}
           <span

@@ -71,9 +71,14 @@
         class="product__media-list flex swiper-wrapper"
         role="list"
       >
+        {%- liquid
+          # Perf: the gallery opens on the selected variant's image, so that image (not always the first) is the LCP.
+          assign priority_media = product.selected_or_first_available_variant.featured_media | default: product.featured_media
+        -%}
         {%- for media in product.media -%}
           {% render 'product-thumbnail',
             media: media,
+            priority_media_id: priority_media.id,
             media_count: media_count,
             position: forloop.index0,
             desktop_layout: media_layout,

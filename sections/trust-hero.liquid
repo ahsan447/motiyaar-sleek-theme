@@ -39,7 +39,12 @@
           data-parallax="0.3" data-parallax-direction="{{ section.settings.parallax_direction }}"
         {% endif %}
       >
-        <motion-element data-motion="zoom-out" class="block w-full h-full">
+        {%- comment -%} Perf: no entrance animation above the fold so the hero (LCP) image paints immediately. {%- endcomment -%}
+        {%- if section.index < 3 -%}
+          <div class="block w-full h-full">
+        {%- else -%}
+          <motion-element data-motion="zoom-out" class="block w-full h-full">
+        {%- endif -%}
           {% if image_blocks.size > 0 %}
             <div
               class="trust-hero__media hero__media media-wrapper"
@@ -105,7 +110,11 @@
               {% endif %}
             </div>
           {% endif %}
-        </motion-element>
+        {%- if section.index < 3 -%}
+          </div>
+        {%- else -%}
+          </motion-element>
+        {%- endif -%}
       </parallax-element>
 
       <div class="trust-hero__inner flex flex-col justify-{{ section.settings.desktop_content_position }} color-{{ section.settings.color_scheme }}">
