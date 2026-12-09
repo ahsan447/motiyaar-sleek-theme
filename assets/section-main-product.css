@@ -308,11 +308,6 @@ product-info.section--padding {
   margin: 0;
 }
 
-/* @media (max-width: 767.98px) {
-  .product__block--title .product__title {
-    font-size: 19px !important;
-  } */
-}
 @media (max-width: 767.98px) {
   .product__block {
     --product-blocks-gap: 2rem;
@@ -320,7 +315,7 @@ product-info.section--padding {
   }
 
   .product__block--title .product__title {
-    font-size: 19px !important;
+    font-size: 20px;
   }
 }
 .product__inventory {
