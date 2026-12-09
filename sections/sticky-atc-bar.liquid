@@ -3,6 +3,10 @@
   <script src="{{ 'sticky-atc-bar.js' | asset_url }}" defer="defer"></script>
   {%- liquid
     assign show_dynamic_checkout_buttons = section.settings.show_dynamic_checkout_buttons
+    # Buy It Now would skip the personalization dropdown.
+    if product.metafields.custom.personalization != blank
+      assign show_dynamic_checkout_buttons = false
+    endif
 
     assign wrap_class = ''
     assign visibility = section.settings.visibility

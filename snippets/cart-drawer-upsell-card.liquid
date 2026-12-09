@@ -42,7 +42,18 @@
         <a class="reversed-link" href="{{ product.url }}">{{- product.title -}}</a>
       </h3>
       {% render 'price', product: product %}
-      {%- if requires_variant_selection -%}
+      {%- if product.metafields.custom.personalization != blank -%}
+        {%- comment -%} Personalized product: choose initial / month on the product page. {%- endcomment -%}
+        <a
+          href="{{ product.url }}"
+          class="product-card__action-button product-card__atc btn btn--secondary"
+          aria-label="{{ products.product.add_to_cart | t }}"
+        >
+          <span class="product-card__atc-icon inline-flex">
+            {% render icon-cart, name: settings.cart_icon, size: medium %}
+          </span>
+        </a>
+      {%- elsif requires_variant_selection -%}
         <button
           type="button"
           aria-controls="{{ quick_view_modal_id }}"

@@ -73,6 +73,10 @@
   assign custom_tags = product.tags | where: 'tag__'
 
   assign redirect_to_pdp = settings.pcard_atc_redirect_to_pdp
+  # Personalized products (initial / month dropdown) must be added from the product page.
+  if product.metafields.custom.personalization != blank
+    assign redirect_to_pdp = true
+  endif
 
   assign atc_button_tag = 'a'
   unless settings.pcard_choose_options_actions == 'product_page' or redirect_to_pdp

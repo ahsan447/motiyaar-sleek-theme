@@ -82,6 +82,7 @@
         endif
       -%}
 
+{%- render 'personalization-field', product: product, section_id: section_id -%}
 <div class="product-form__buttons">
   {%- if block.settings.show_quantity_selector -%}
     {%- render 'quantity-input', section_id: section_id, min: 1, input_label: product.title -%}
@@ -106,7 +107,8 @@
     </span>
     {%- render 'loading-spinner' -%}
   </button>
-  {%- if show_dynamic_checkout -%}
+  {%- comment -%} Buy It Now skips the personalization dropdown, so it is hidden for personalized products. {%- endcomment -%}
+  {%- if show_dynamic_checkout and product.metafields.custom.personalization == blank -%}
     {{ form | payment_button }}
   {%- endif -%}
 </div>

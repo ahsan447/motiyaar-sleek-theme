@@ -1,0 +1,72 @@
+{%- comment -%}
+  Site-wide guard for personalized products (see personalization-field.liquid):
+  blocks Add to Cart until an initial / month tile is chosen. Covers the main product form,
+  the sticky add-to-cart bar and quick view popups. Also updates the "Initial: M" label.
+{%- endcomment -%}
+<script>
+  (function () {
+    if (window.__motiyaarPersonalization) return;
+    window.__motiyaarPersonalization = true;
+
+    function valueOf(group) {
+      var checked = group.querySelector('input[type="radio"]:checked');
+      return checked ? checked.value : '';
+    }
+
+    function showError(group) {
+      group.classList.add('has-error');
+      var err = group.querySelector('.personalization__error');
+      if (err) err.hidden = false;
+      group.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Capture phase on document runs before the theme's product-form submit handler.
+    document.addEventListener(
+      'submit',
+      function (event) {
+        var form = event.target;
+        if (!form || !form.matches || !form.matches('form[action*="/cart/add"]')) return;
+
+        var group = form.querySelector('[data-personalization]');
+        if (!group) {
+          // Another form for the same product (sticky add-to-cart bar): use the page's picker.
+          var idInput = form.querySelector('[name="id"]');
+          if (!idInput) return;
+          group = document.querySelector('[data-personalization][data-variant-ids~="' + idInput.value + '"]');
+          if (!group) return;
+          var chosen = valueOf(group);
+          if (chosen) {
+            var copy = form.querySelector('input[data-personalization-copy]') || document.createElement('input');
+            copy.type = 'hidden';
+            copy.name = 'properties[' + group.getAttribute('data-prop') + ']';
+            copy.value = chosen;
+            copy.setAttribute('data-personalization-copy', '');
+            form.appendChild(copy);
+            return;
+          }
+        }
+
+        if (!valueOf(group)) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          showError(group);
+        }
+      },
+      true
+    );
+
+    document.addEventListener('change', function (event) {
+      var input = event.target;
+      if (!input.matches || !input.matches('[data-personalization] input[type="radio"]')) return;
+      var group = input.closest('[data-personalization]');
+      group.classList.remove('has-error');
+      var err = group.querySelector('.personalization__error');
+      if (err) err.hidden = true;
+      var label = group.querySelector('[data-personalization-selected]');
+      if (label) {
+        label.textContent = input.value;
+        label.classList.add('is-chosen');
+      }
+    });
+  })();
+</script>

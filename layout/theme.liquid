@@ -137,5 +137,6 @@
     {% if settings.pcard_show_quickview_button or settings.pcard_choose_options_actions == 'open_popup' %}
       <script src="{{ 'quick-view.js' | asset_url }}" defer="defer"></script>
     {% endif %}
+    {%- render 'personalization-guard' -%}
   </body>
 </html>
