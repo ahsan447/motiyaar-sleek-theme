@@ -228,7 +228,7 @@
                           <p class="trust-hero__quote-text text-sm">&ldquo;{{ block.settings.quote }}&rdquo;</p>
                         {% endif %}
                         {% if block.settings.author != blank %}
-                          <p class="trust-hero__quote-author text-sm">&mdash; {{ block.settings.author }}</p>
+                          <p class="trust-hero__quote-author text-sm">{{ block.settings.author }}</p>
                         {% endif %}
                       </div>
                     {% endfor %}
@@ -811,7 +811,7 @@
         {
           "type": "quote",
           "settings": {
-            "quote": "Exactly the quality I expected — highly recommend!",
+            "quote": "Exactly the quality I expected. Highly recommend!",
             "author": "Mariam"
           }
         },

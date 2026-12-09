@@ -37,13 +37,13 @@
         "tiktok": "TikTok"
       }
     },
-    "continue_shopping": "Continue shopping",
+    "continue_shopping": "Continue Shopping",
     "pagination": {
       "label": "Pagination",
       "page": "Page {{ number }}",
       "next": "Next",
       "previous": "Prev",
-      "show_more": "Show more"
+      "show_more": "Show More"
     },
     "breadcrumbs": {
       "home": "Home",
@@ -56,10 +56,10 @@
     "cart": {
       "title": "Your cart",
       "view": "View cart ({{ count }})",
-      "view_empty_cart": "View cart",
+      "view_empty_cart": "View Cart",
       "item_added": "Item added to your cart",
       "remove": "Remove",
-      "continue_shopping": "Continue shopping",
+      "continue_shopping": "Continue Shopping",
       "note": {
         "title": "Order note",
         "caption": "Order special instructions",
@@ -147,11 +147,11 @@
       "email": "Email",
       "message": "Comment",
       "post": "Post comment",
-      "back_to_blog": "Back to blog",
+      "back_to_blog": "Back to Blog",
       "share": "Share this article",
       "success": "Your comment was posted successfully! Thank you!",
       "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated.",
-      "article_button_label": "Learn more",
+      "article_button_label": "Learn More",
       "by": "by",
       "in": "in",
       "tags": "Tags:",
@@ -168,16 +168,16 @@
   },
   "products": {
     "product": {
-      "add_to_cart": "Add to cart",
-      "add_to_bag": "Add to cart",
+      "add_to_cart": "Add to Cart",
+      "add_to_bag": "Add to Cart",
       "card_ships_today": "Only 3 items left in stock! ",
       "card_low_stock": "Only {{ quantity }} left in stock",
-      "add_all_to_cart": "Add all to cart",
-      "buy_it_now": "Buy it now",
-      "choose_options": "Choose options",
+      "add_all_to_cart": "Add All to Cart",
+      "buy_it_now": "Buy It Now",
+      "choose_options": "Choose Options",
       "choose_product_options": "Choose options for {{ product_name }}",
-      "quick_view": "Quick view",
-      "view_more_options": "View more",
+      "quick_view": "Quick View",
+      "view_more_options": "View More",
       "view_product_list": "View product list",
       "description": "Description",
       "inventory_in_stock": "In stock",
@@ -250,14 +250,14 @@
         "note": "The fields marked * are required.",
         "success_message": "Thanks for contacting us. We'll get back to you as soon as possible."
       },
-      "sold_out": "Sold out",
+      "sold_out": "Sold Out",
       "unavailable": "Unavailable",
       "vendor": "Vendor",
       "type": "Type",
       "value_unavailable": "{{ option_value }} - Unavailable",
       "variant_sold_out_or_unavailable": "Variant sold out or unavailable",
       "video_exit_message": "{{ title }} opens full screen video in same window.",
-      "view_full_details": "View full details",
+      "view_full_details": "View Full Details",
       "xr_button": "View in your space",
       "xr_button_label": "View in your space, loads item in augmented reality window",
       "include_taxes": "Tax included.",
@@ -280,8 +280,8 @@
         "other": "{{ count }} selected"
       },
       "filter_selected_accessibility": "{{ type }} ({{ count }} filters selected)",
-      "show_more": "Show more",
-      "show_less": "Show less",
+      "show_more": "Show More",
+      "show_less": "Show Less",
       "max_price": "The highest price is {{ price }}",
       "product_count": {
         "one": "{{ product_count }} of {{ count }} product",
@@ -302,12 +302,16 @@
     "general": {
       "collection_items": "{{ title }} items",
       "empty": "Sorry, there are no products in this collection.",
-      "continue_shopping": "Continue shopping",
+      "continue_shopping": "Continue Shopping",
       "no_results": "No products match those filters.",
       "use_fewer_filters": "Use fewer filters or"
     }
   },
   "templates": {
+    "404": {
+      "title": "404 Page not found",
+      "subtext": "The page you requested does not exist."
+    },
     "search": {
       "no_results_text": "No results found for “{{ terms }}”.",
       "no_results_message": "Check the spelling or use a different word or phrase.",
@@ -352,14 +356,10 @@
         "email": "Email",
         "phone": "Phone number",
         "comment": "Your message",
-        "send": "Submit now",
+        "send": "Submit Now",
         "post_success": "Thanks for contacting us. We'll get back to you as soon as possible.",
         "error_heading": "Please adjust the following:"
       }
-    },
-    "404": {
-      "title": "404 Page not found",
-      "subtext": "The page you requested does not exist."
     }
   },
   "sections": {
@@ -385,7 +385,7 @@
       "estimated_total": "Estimated total",
       "new_estimated_total": "New estimated total",
       "note": "Order special instructions",
-      "checkout": "Check out",
+      "checkout": "Check Out",
       "empty": "Your cart is currently empty.",
       "cart_error": "There was an error while updating your cart. Please try again.",
       "cart_quantity_error_html": "You can only add {{ quantity }} of this item to your cart.",
@@ -410,17 +410,17 @@
       "payment": "Payment methods"
     },
     "featured_blog": {
-      "view_all": "View all",
+      "view_all": "View All",
       "onboarding_date": "May 27, 2024",
       "onboarding_title": "Blog post",
       "onboarding_content": "Give your customers a summary of your blog post"
     },
     "featured_collection": {
-      "view_all": "View all",
+      "view_all": "View All",
       "view_all_label": "View all products in the {{ collection_name }} collection"
     },
     "collection_list": {
-      "view_all": "View all"
+      "view_all": "View All"
     },
     "product_tabs": {
       "shop_collection": "Shop Collection"
@@ -493,7 +493,7 @@
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
+      "add_new": "Add a New Address",
       "edit_address": "Edit address",
       "first_name": "First name",
       "last_name": "Last name",
@@ -506,25 +506,25 @@
       "zip": "Postal/ZIP code",
       "phone": "Phone",
       "set_default": "Set as default address",
-      "add": "Add address",
+      "add": "Add Address",
       "update": "Update address",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
       "delete_confirm": "Are you sure you wish to delete this address?"
     },
-    "log_in": "Log in",
-    "log_out": "Log out",
+    "log_in": "Log In",
+    "log_out": "Log Out",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "Create Account",
       "email": "Email",
       "forgot_password": "Forgot your password?",
       "guest_continue": "Continue",
       "guest_title": "Continue as a guest",
       "password": "Password",
       "title": "Login",
-      "sign_in": "Sign in",
+      "sign_in": "Sign In",
       "submit": "Submit",
       "alternate_provider_separator": "or"
     },
@@ -582,7 +582,7 @@
       "subtext": "Enter a new password",
       "password": "Password",
       "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "submit": "Reset Password"
     }
   },
   "gift_cards": {
@@ -594,7 +594,7 @@
       "shop_link": "Visit online store",
       "remaining_html": "Remaining {{ balance }}",
       "add_to_apple_wallet": "Add to Apple Wallet",
-      "qr_image_alt": "QR code — scan to redeem gift card",
+      "qr_image_alt": "QR code, scan to redeem gift card",
       "copy_code": "Copy gift card code",
       "expired": "Expired",
       "copy_code_success": "Code copied successfully",
