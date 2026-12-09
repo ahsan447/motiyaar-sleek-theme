@@ -1,8 +1,10 @@
 {%- comment -%}
-  Personalization picker (initial / birth month) captured as a line item property.
+  Personalization dropdown (initial / birth month) captured as a line item property.
   Shown when the product metafield custom.personalization is "initial" or "month".
-  Customers tap a tile; the choice goes to cart, checkout and the order as "Initial: A" / "Birth Month: January".
-  Every add-to-cart path is guarded by snippets/personalization-guard.liquid (rendered site-wide in layout/theme.liquid).
+  A styled dropdown field opens a panel of tiles; the choice goes to cart, checkout and the order
+  as "Initial: A" / "Birth Month: January".
+  Open/close, selection and the Add to Cart guard live in snippets/personalization-guard.liquid
+  (rendered site-wide in layout/theme.liquid).
 
   Accepts:
   - product: {Object}
@@ -26,11 +28,32 @@
 {%- if p_label != blank -%}
   <style>
     .personalization { border: 0; padding: 0; margin: 0 0 2rem; min-width: 0; }
-    .personalization__legend { display: flex; gap: 0.6rem; align-items: baseline; padding: 0; margin-bottom: 1.2rem; font-size: 1.4rem; }
+    .personalization__legend { display: flex; gap: 0.6rem; align-items: baseline; padding: 0; margin-bottom: 1rem; font-size: 1.4rem; }
     .personalization__legend strong { font-weight: 600; }
-    .personalization__selected { color: rgba(var(--color-foreground), 0.6); }
-    .personalization__selected.is-chosen { color: #5a121e; font-weight: 600; }
-    .personalization__options { display: grid; gap: 0.8rem; }
+    .personalization__legend-value { color: rgba(var(--color-foreground), 0.6); }
+    .personalization__legend-value.is-chosen { color: rgb(var(--color-foreground)); }
+    .personalization__dropdown { position: relative; }
+    .personalization__trigger {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      width: 100%; height: 5rem; padding: 0 1.6rem; margin: 0;
+      background: #ffffff; color: rgba(var(--color-foreground), 0.6);
+      border: 1px solid #e6e6e6; border-radius: 1.2rem;
+      font-family: inherit; font-size: 1.5rem; text-align: left; cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .personalization__trigger:hover { border-color: #000000; }
+    .personalization__trigger.is-chosen { color: #000000; font-weight: 500; }
+    .personalization__trigger[aria-expanded="true"] { border-color: #000000; box-shadow: 0 0 0 1px #000000; }
+    .personalization__trigger-icon { display: inline-flex; transition: transform 0.2s ease; color: #000000; }
+    .personalization__trigger-icon svg { width: 1.8rem; height: 1.8rem; }
+    .personalization__trigger[aria-expanded="true"] .personalization__trigger-icon { transform: rotate(180deg); }
+    .personalization__panel {
+      position: absolute; top: calc(100% + 0.6rem); left: 0; right: 0; z-index: 20;
+      padding: 1.2rem; background: #ffffff; border: 1px solid #e6e6e6; border-radius: 1.2rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    }
+    .personalization__panel[hidden] { display: none; }
+    .personalization__options { display: grid; gap: 0.6rem; }
     .personalization__options--letters { grid-template-columns: repeat(7, minmax(0, 1fr)); }
     .personalization__options--months { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     @media (min-width: 750px) {
@@ -41,35 +64,49 @@
     .personalization__option input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
     .personalization__tile {
       display: flex; align-items: center; justify-content: center;
-      height: 4.4rem; padding: 0 0.4rem; border-radius: 1.2rem;
+      height: 4rem; padding: 0 0.4rem; border-radius: 0.8rem;
       border: 1px solid #e6e6e6; background: #ffffff; color: #000000;
-      font-size: 1.5rem; font-weight: 500; line-height: 1; white-space: nowrap;
-      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      font-size: 1.4rem; font-weight: 500; line-height: 1; white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
-    .personalization__options--months .personalization__tile { font-size: 1.4rem; }
     .personalization__option:hover .personalization__tile { border-color: #000000; }
-    .personalization__option input:checked + .personalization__tile { background: #5a121e; border-color: #5a121e; color: #ffffff; transform: scale(1.04); }
+    .personalization__option input:checked + .personalization__tile { background: #5a121e; border-color: #5a121e; color: #ffffff; }
     .personalization__option input:focus-visible + .personalization__tile { outline: 2px solid #000000; outline-offset: 2px; }
-    .personalization.has-error .personalization__tile { border-color: #5a121e; }
-    .personalization__error { margin: 1rem 0 0; font-size: 1.3rem; color: #5a121e; font-weight: 500; }
+    .personalization.has-error .personalization__trigger { border-color: #5a121e; box-shadow: 0 0 0 1px #5a121e; }
+    .personalization__error { margin: 0.8rem 0 0; font-size: 1.3rem; color: #5a121e; font-weight: 500; }
   </style>
   <fieldset
     class="personalization"
     data-personalization
     data-prop="{{ p_label }}"
+    data-hint="{{ p_hint }}"
     data-variant-ids="{{ product.variants | map: 'id' | join: ' ' }}"
   >
     <legend class="personalization__legend">
       <strong>{{ p_label }}:</strong>
-      <span class="personalization__selected" data-personalization-selected>{{ p_hint }}</span>
+      <span class="personalization__legend-value" data-personalization-selected>Not selected</span>
     </legend>
-    <div class="personalization__options {{ p_class }}">
-      {%- for v in p_values -%}
-        <label class="personalization__option">
-          <input type="radio" name="properties[{{ p_label }}]" value="{{ v }}">
-          <span class="personalization__tile">{{ v }}</span>
-        </label>
-      {%- endfor -%}
+    <div class="personalization__dropdown">
+      <button
+        type="button"
+        class="personalization__trigger"
+        aria-haspopup="true"
+        aria-expanded="false"
+        data-personalization-trigger
+      >
+        <span data-personalization-trigger-text>{{ p_hint }}</span>
+        <span class="personalization__trigger-icon" aria-hidden="true">{% render 'icon-caret-down', size: 'small' %}</span>
+      </button>
+      <div class="personalization__panel" data-personalization-panel hidden>
+        <div class="personalization__options {{ p_class }}" role="radiogroup" aria-label="{{ p_hint }}">
+          {%- for v in p_values -%}
+            <label class="personalization__option">
+              <input type="radio" name="properties[{{ p_label }}]" value="{{ v }}">
+              <span class="personalization__tile">{{ v }}</span>
+            </label>
+          {%- endfor -%}
+        </div>
+      </div>
     </div>
     <p class="personalization__error" role="alert" hidden>Please {{ p_hint | downcase }} to continue.</p>
   </fieldset>
