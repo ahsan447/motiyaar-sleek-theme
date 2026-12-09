@@ -32,6 +32,11 @@ if (!customElements.get('product-info')) {
           this.handleOptionValueChange.bind(this)
         );
 
+        // Motiyaar: preload the other variants the first time the customer touches the options.
+        ['pointerenter', 'touchstart', 'focusin'].forEach((type) =>
+          this.variantSelectors?.addEventListener(type, () => this.prefetchVariants(), { once: true, passive: true })
+        );
+
         this.addEventListener('variant:changed', (event) => {
           this.updateMedia(event.detail.variant);
         });
@@ -55,13 +60,32 @@ if (!customElements.get('product-info')) {
 
       handleOptionValueChange({ data: { event, target, selectedOptionValues } }) {
         if (!this.contains(event.target)) return;
-        let allVariants = this.querySelector('variant-selects [data-all-variant]')?.innerHTML;
-        allVariants = JSON.parse(allVariants);
-        console.log('all variants', allVariants);
         const productUrl = target.dataset.productUrl || this.pendingRequestUrl || this.dataset.url;
         const shouldSwapProduct = this.dataset.url !== productUrl;
         const shouldFetchFullPage = this.dataset.updateUrl === 'true' && shouldSwapProduct;
         const viewMode = this.dataset.viewMode || 'main-product';
+
+        // Motiyaar: switch the variant instantly from the variant data already on the page, so the cart,
+        // the Add to Cart button and the initial dropdown are correct immediately, even on a slow or
+        // failed network request. The server response then only refreshes price/stock/badges.
+        this.wantedVariantId = null;
+        if (!shouldSwapProduct) {
+          const localVariant = this.resolveVariantLocally();
+          if (localVariant) {
+            this.wantedVariantId = String(localVariant.id);
+            this.currentVariant = localVariant;
+            this.updateVariantInputs(localVariant.id);
+            this.updateURL(productUrl, localVariant.id);
+            this.setPricePending(true);
+            const cached = this.variantHtmlCache && this.variantHtmlCache.get(this.wantedVariantId);
+            if (cached) {
+              this.abortController?.abort();
+              this.requestSeq = (this.requestSeq || 0) + 1;
+              this.handleUpdateProductInfo(productUrl, viewMode)(new DOMParser().parseFromString(cached, 'text/html'));
+              return;
+            }
+          }
+        }
 
         this.renderProductInfo({
           requestUrl: this.buildRequestUrlWithParams(productUrl, selectedOptionValues, shouldFetchFullPage),
@@ -70,6 +94,62 @@ if (!customElements.get('product-info')) {
             ? this.handleSwapProduct(productUrl, shouldFetchFullPage, viewMode)
             : this.handleUpdateProductInfo(productUrl, viewMode),
         });
+      }
+
+      // Motiyaar: find the selected variant from the page's variant JSON (option values in order).
+      resolveVariantLocally() {
+        const selects = this.variantSelectors;
+        if (!selects) return null;
+        let variants;
+        try {
+          variants = JSON.parse(selects.querySelector('[data-all-variant]')?.textContent || '[]');
+        } catch (e) {
+          return null;
+        }
+        const values = Array.from(selects.querySelectorAll('fieldset input:checked, select')).map((el) => el.value);
+        return (
+          variants.find(
+            (variant) =>
+              Array.isArray(variant.options) &&
+              variant.options.length === values.length &&
+              variant.options.every((option, index) => option === values[index])
+          ) || null
+        );
+      }
+
+      // Motiyaar: dim the price while the correct price for the newly selected variant is loading.
+      setPricePending(pending) {
+        const price = this.querySelector(`#price-${this.dataset.section}`);
+        if (!price) return;
+        price.style.transition = 'opacity 0.15s ease';
+        price.style.opacity = pending ? '0.35' : '';
+      }
+
+      // Motiyaar: preload each variant's product info once (small products only) so later switches are instant.
+      prefetchVariants() {
+        if (this.variantsPrefetched || this.dataset.updateUrl === 'false') return;
+        this.variantsPrefetched = true;
+        let variants = [];
+        try {
+          variants = JSON.parse(this.querySelector('variant-selects [data-all-variant]')?.textContent || '[]');
+        } catch (e) {
+          return;
+        }
+        if (variants.length < 2 || variants.length > 12) return;
+        this.variantHtmlCache = this.variantHtmlCache || new Map();
+        const queue = variants.map((variant) => String(variant.id)).filter((id) => !this.variantHtmlCache.has(id));
+        const next = () => {
+          const id = queue.shift();
+          if (!id) return;
+          fetch(`${this.dataset.url}?variant=${id}&section_id=${this.sectionId}`)
+            .then((response) => (response.ok ? response.text() : null))
+            .then((text) => {
+              if (text && text.includes('data-selected-variant')) this.variantHtmlCache.set(id, text);
+            })
+            .catch(() => {})
+            .finally(() => setTimeout(next, 250));
+        };
+        next();
       }
 
       handleSwapProduct(productUrl, updateFullPage, viewMode) {
@@ -141,6 +221,7 @@ if (!customElements.get('product-info')) {
           };
 
           updateSourceFromDestination('price');
+          this.setPricePending(false);
           updateSourceFromDestination('Sku', ({ classList }) => classList.contains('hidden'));
           updateSourceFromDestination('Inventory', ({ innerText }) => innerText === '');
           updateSourceFromDestination('Badges', ({ classList }) => classList.contains('hidden'));
@@ -189,11 +270,23 @@ if (!customElements.get('product-info')) {
         this.abortController?.abort();
         this.abortController = new AbortController();
 
+        const requestId = (this.requestSeq = (this.requestSeq || 0) + 1);
         fetch(requestUrl, { signal: this.abortController.signal })
-          .then((response) => response.text())
+          .then((response) => {
+            if (!response.ok) throw new Error('Product info request failed: ' + response.status);
+            return response.text();
+          })
           .then((responseText) => {
+            if (requestId !== this.requestSeq) return; // a newer selection was made; ignore this response
             this.pendingRequestUrl = null;
             const html = new DOMParser().parseFromString(responseText, 'text/html');
+            const responseVariant = this.getSelectedVariant(html);
+            if (responseVariant) {
+              this.variantHtmlCache = this.variantHtmlCache || new Map();
+              this.variantHtmlCache.set(String(responseVariant.id), responseText);
+            }
+            // Never let a response for a different variant overwrite the customer's current choice.
+            if (this.wantedVariantId && responseVariant && String(responseVariant.id) !== this.wantedVariantId) return;
             callback(html);
           })
           .then(() => {
@@ -201,9 +294,8 @@ if (!customElements.get('product-info')) {
             document.querySelector(`#${targetId}`)?.focus();
           })
           .catch((error) => {
-            if (error.name === 'AbortError') {
-              console.log('Fetch aborted by user');
-            } else {
+            if (error.name !== 'AbortError') {
+              this.setPricePending(false);
               console.error(error);
             }
           });
@@ -267,24 +359,17 @@ if (!customElements.get('product-info')) {
           const addButtonText = productForm.querySelector('[name="add"] > span');
           if (!addButton) return;
 
-          console.log('Current Variant:', this.currentVariant);
-          console.log('Disable:', disable);
-          console.log('Text:', text);
-
           // Get current variant from allVariants
           const currentVariantData = this.allVariants?.find((variant) => variant.id === this.currentVariant?.id);
-          console.log('Current Variant Data:', currentVariantData);
 
           if (disable) {
             addButton.setAttribute('disabled', 'disabled');
             if (text) {
               // Check if variant has continue selling policy
               if (currentVariantData && currentVariantData.inventory_policy === 'continue') {
-                console.log('Setting Preorder text - Policy is continue');
                 addButtonText.textContent = 'Preorder';
                 addButton.removeAttribute('disabled');
               } else {
-                console.log('Setting original text:', text);
                 addButtonText.textContent = text;
               }
             }
