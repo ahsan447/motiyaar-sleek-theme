@@ -309,6 +309,11 @@ product-info.section--padding {
 }
 
 @media (max-width: 767.98px) {
+  .product__block--title .product__title {
+    font-size: 19px !important;
+  }
+}
+@media (max-width: 767.98px) {
   .product__block {
     --product-blocks-gap: 2rem;
     --product-blocks-gap-large: 2.4rem;
