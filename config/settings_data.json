@@ -91,7 +91,7 @@
       "blossom-bow-necklace"
     ],
     "currency_code_enabled": false,
-    "preorder_threshold": 10,
+    "preorder_threshold": 0,
     "buttons_uppercase": false,
     "blog_card_style": "standard",
     "blog_card_text_alignment": "left",

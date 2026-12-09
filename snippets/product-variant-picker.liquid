@@ -63,7 +63,7 @@
       if (
         matchingVariant &&
         matchingVariant.inventory_policy === 'continue' &&
-        matchingVariant.inventory_quantity <= 10
+        matchingVariant.inventory_quantity <= 0 // pre-order only when truly out of stock (was <= 10: in-stock items showed "Pre-order")
       ) {
         // Create badge
         const badge = document.createElement('span');

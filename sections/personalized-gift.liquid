@@ -143,47 +143,18 @@
               {% render 'price', product: card_product, use_variant: true, price_class: 'personalized-gift__card-price' %}
             {%- endif -%}
 
-            {%- if card_product != blank and card_product.selected_or_first_available_variant != blank -%}
-              {%- form 'product', card_product, class: 'product-form', novalidate: 'novalidate', data-type: 'add-to-cart-form', is: 'product-form' -%}
-                <input
-                  type="hidden"
-                  name="id"
-                  value="{{ card_product.selected_or_first_available_variant.id }}"
-                  class="product-variant-id"
-                >
-                <div class="product-form__buttons">
-                  <button
-                    type="submit"
-                    name="add"
-                    class="personalized-gift__card-button btn btn--primary w-full"
-                    {% if card_product.selected_or_first_available_variant.available == false -%}
-                      disabled
-                    {%- endif %}
-                  >
-                    <span>
-                      {%- if card_product.selected_or_first_available_variant.available == false -%}
-                        {{ 'products.product.sold_out' | t }}
-                      {%- else -%}
-                        {{ button_label }}
-                      {%- endif -%}
-                    </span>
-                    {%- render 'loading-spinner' -%}
-                  </button>
-                </div>
-                <div class="product-form__error-message blocks-radius-md alert alert--error" role="alert" hidden></div>
-              {%- endform -%}
+            {%- comment -%} Simple product card: the button opens the product page (no direct add, no bundle). {%- endcomment -%}
+            {%- if card_product != blank -%}
+              <div class="product-form__buttons">
+                <a href="{{ card_product.url }}" class="personalized-gift__card-button btn btn--primary w-full">
+                  <span>{{ button_label }}</span>
+                </a>
+              </div>
             {%- else -%}
-              <div class="product-form">
-                <div class="product-form__buttons">
-                  <button
-                    type="button"
-                    class="personalized-gift__card-button btn btn--primary w-full"
-                    aria-disabled="true"
-                    disabled
-                  >
-                    <span>{{ button_label }}</span>
-                  </button>
-                </div>
+              <div class="product-form__buttons">
+                <button type="button" class="personalized-gift__card-button btn btn--primary w-full" aria-disabled="true" disabled>
+                  <span>{{ button_label }}</span>
+                </button>
               </div>
             {%- endif -%}
           </div>
