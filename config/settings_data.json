@@ -15,8 +15,8 @@
     "logo_mobile": "shopify://shop_images/Motiyaar_Logo.png",
     "logo_width_mobile": 100,
     "favicon": "shopify://shop_images/ChatGPT_Image_Jan_8_2026_02_34_58_PM.png",
-    "color_badge_sale": "#9F1D35",
-    "color_cart_bubble": "#9F1D35",
+    "color_badge_sale": "#5a121e",
+    "color_cart_bubble": "#5a121e",
     "use_custom_body_font": true,
     "type_body_font": "assistant_n4",
     "body_font_weight_bolder": "700",
@@ -136,31 +136,31 @@
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "primary_accent": "#9f1d35",
+          "primary_accent": "#5a121e",
           "border": "#e6e6e6",
           "text": "#000000",
           "background": "#ffffff",
           "secondary_background": "#f7f7f7",
-          "button": "#9f1d35",
+          "button": "#5a121e",
           "button_label": "#ffffff",
-          "secondary_button": "#9f1d35",
-          "secondary_button_border": "#9f1d35",
+          "secondary_button": "#5a121e",
+          "secondary_button_border": "#5a121e",
           "secondary_button_label": "#ffffff",
           "button_hover": "#000000",
           "button_label_hover": "#ffffff",
           "form_field": "#f5f5f5",
           "form_field_label": "#000000",
-          "product_price_sale": "#d63a2f"
+          "product_price_sale": "#5a121e"
         }
       },
       "scheme-2": {
         "settings": {
-          "primary_accent": "#d63a2f",
-          "border": "#c6bfb1",
+          "primary_accent": "#5a121e",
+          "border": "#e6e6e6",
           "text": "#000000",
-          "background": "#f3f0ec",
-          "secondary_background": "#f3f0ec",
-          "button": "#9f1d35",
+          "background": "#ffffff",
+          "secondary_background": "#ffffff",
+          "button": "#5a121e",
           "button_label": "#ffffff",
           "secondary_button": "#ffffff",
           "secondary_button_border": "#e6e6e6",
@@ -169,235 +169,235 @@
           "button_label_hover": "#ffffff",
           "form_field": "#ffffff",
           "form_field_label": "#000000",
-          "product_price_sale": "#d63a2f"
+          "product_price_sale": "#5a121e"
         }
       },
       "scheme-3": {
         "settings": {
-          "primary_accent": "#d63a2f",
+          "primary_accent": "#5a121e",
           "border": "#e6e6e6",
           "text": "#000000",
-          "background": "#f0eae3",
+          "background": "#ffffff",
           "secondary_background": "#f7f7f7",
-          "button": "#9f1d35",
+          "button": "#5a121e",
           "button_label": "#ffffff",
-          "secondary_button": "#9f1d35",
-          "secondary_button_border": "#9f1d35",
+          "secondary_button": "#5a121e",
+          "secondary_button_border": "#5a121e",
           "secondary_button_label": "#ffffff",
           "button_hover": "#000000",
           "button_label_hover": "#ffffff",
           "form_field": "#ffffff",
           "form_field_label": "#000000",
-          "product_price_sale": "#d63a2f"
+          "product_price_sale": "#5a121e"
         }
       },
       "scheme-4": {
         "settings": {
-          "primary_accent": "#d63a2f",
-          "border": "#c0bbb6",
+          "primary_accent": "#5a121e",
+          "border": "#e6e6e6",
           "text": "#000000",
-          "background": "#ede8e2",
+          "background": "#ffffff",
           "secondary_background": "#f7f7f7",
-          "button": "#9f1d35",
+          "button": "#5a121e",
           "button_label": "#ffffff",
-          "secondary_button": "#9f1d35",
-          "secondary_button_border": "#9f1d35",
+          "secondary_button": "#5a121e",
+          "secondary_button_border": "#5a121e",
           "secondary_button_label": "#ffffff",
           "button_hover": "#000000",
           "button_label_hover": "#ffffff",
           "form_field": "#f5f5f5",
           "form_field_label": "#000000",
-          "product_price_sale": "#d63a2f"
+          "product_price_sale": "#5a121e"
         }
       },
       "scheme-inverse": {
         "settings": {
-          "primary_accent": "#d63a2f",
+          "primary_accent": "#5a121e",
           "border": "#ffffff",
           "text": "#ffffff",
           "background": "#000000",
           "secondary_background": "#000000",
-          "button": "#9f1d35",
+          "button": "#5a121e",
           "button_label": "#ffffff",
-          "secondary_button": "#9f1d35",
-          "secondary_button_border": "#9f1d35",
+          "secondary_button": "#5a121e",
+          "secondary_button_border": "#5a121e",
           "secondary_button_label": "#ffffff",
           "button_hover": "#ffffff",
           "button_label_hover": "#000000",
           "form_field": "#ffffff",
           "form_field_label": "#000000",
-          "product_price_sale": "#d63a2f"
+          "product_price_sale": "#5a121e"
         }
       },
       "scheme-6": {
         "settings": {
-          "primary_accent": "#d63a2f",
-          "border": "#c6bfb1",
+          "primary_accent": "#ffffff",
+          "border": "#e6e6e6",
           "text": "#ffffff",
-          "background": "#86614d",
-          "secondary_background": "#f3eeea",
-          "button": "#9f1d35",
-          "button_label": "#ffffff",
-          "secondary_button": "#9f1d35",
-          "secondary_button_border": "#9f1d35",
+          "background": "#5a121e",
+          "secondary_background": "#ffffff",
+          "button": "#ffffff",
+          "button_label": "#5a121e",
+          "secondary_button": "#5a121e",
+          "secondary_button_border": "#ffffff",
           "secondary_button_label": "#ffffff",
           "button_hover": "#000000",
           "button_label_hover": "#ffffff",
           "form_field": "#ffffff",
           "form_field_label": "#000000",
-          "product_price_sale": "#d63a2f"
+          "product_price_sale": "#ffffff"
         }
       },
       "scheme-7": {
         "settings": {
-          "primary_accent": "#d63a2f",
+          "primary_accent": "#5a121e",
           "border": "#e6e6e6",
           "text": "#000000",
           "background": "#ffffff",
           "secondary_background": "#f8f8f8",
-          "button": "#9f1d35",
+          "button": "#5a121e",
           "button_label": "#ffffff",
-          "secondary_button": "#9f1d35",
+          "secondary_button": "#5a121e",
           "secondary_button_border": "#ffffff",
-          "secondary_button_label": "#9f1d35",
+          "secondary_button_label": "#5a121e",
           "button_hover": "#000000",
           "button_label_hover": "#ffffff",
           "form_field": "#f5f5f5",
           "form_field_label": "#000000",
-          "product_price_sale": "#d63a2f"
+          "product_price_sale": "#5a121e"
         }
       },
       "scheme-8": {
         "settings": {
-          "primary_accent": "#d63a2f",
+          "primary_accent": "#5a121e",
           "border": "#ffffff",
           "text": "#000000",
-          "background": "#f8f4f1",
+          "background": "#ffffff",
           "secondary_background": "#f7f7f7",
-          "button": "#9f1d35",
+          "button": "#5a121e",
           "button_label": "#ffffff",
-          "secondary_button": "#9f1d35",
-          "secondary_button_border": "#9f1d35",
+          "secondary_button": "#5a121e",
+          "secondary_button_border": "#5a121e",
           "secondary_button_label": "#ffffff",
           "button_hover": "#000000",
           "button_label_hover": "#ffffff",
           "form_field": "#ffffff",
           "form_field_label": "#000000",
-          "product_price_sale": "#d63a2f"
+          "product_price_sale": "#5a121e"
         }
       },
       "scheme-9": {
         "settings": {
-          "primary_accent": "#d63a2f",
+          "primary_accent": "#5a121e",
           "border": "#e6e6e6",
           "text": "#000000",
           "background": "#ffffff",
           "secondary_background": "#f5f5f5",
-          "button": "#9f1d35",
+          "button": "#5a121e",
           "button_label": "#ffffff",
-          "secondary_button": "#9f1d35",
-          "secondary_button_border": "#9f1d35",
+          "secondary_button": "#5a121e",
+          "secondary_button_border": "#5a121e",
           "secondary_button_label": "#ffffff",
           "button_hover": "#000000",
           "button_label_hover": "#ffffff",
           "form_field": "#f5f5f5",
           "form_field_label": "#000000",
-          "product_price_sale": "#d63a2f"
+          "product_price_sale": "#5a121e"
         }
       },
       "scheme-10": {
         "settings": {
-          "primary_accent": "#d63a2f",
+          "primary_accent": "#5a121e",
           "border": "#e6e6e6",
           "text": "#000000",
-          "background": "#eeeae8",
-          "secondary_background": "#eeeae8",
-          "button": "#9f1d35",
+          "background": "#ffffff",
+          "secondary_background": "#ffffff",
+          "button": "#5a121e",
           "button_label": "#ffffff",
-          "secondary_button": "#9f1d35",
-          "secondary_button_border": "#9f1d35",
+          "secondary_button": "#5a121e",
+          "secondary_button_border": "#5a121e",
           "secondary_button_label": "#ffffff",
           "button_hover": "#000000",
           "button_label_hover": "#ffffff",
           "form_field": "#f5f5f5",
           "form_field_label": "#000000",
-          "product_price_sale": "#d63a2f"
+          "product_price_sale": "#5a121e"
         }
       },
       "scheme-d3c4c0a8-8008-4fbe-9cb6-8b6689dfa03c": {
         "settings": {
-          "primary_accent": "#d63a2f",
+          "primary_accent": "#5a121e",
           "border": "#e6e6e6",
           "text": "#000000",
-          "background": "#f8f4f1",
+          "background": "#ffffff",
           "secondary_background": "#f7f7f7",
-          "button": "#9f1d35",
+          "button": "#5a121e",
           "button_label": "#ffffff",
-          "secondary_button": "#9f1d35",
-          "secondary_button_border": "#9f1d35",
+          "secondary_button": "#5a121e",
+          "secondary_button_border": "#5a121e",
           "secondary_button_label": "#ffffff",
           "button_hover": "#000000",
           "button_label_hover": "#ffffff",
           "form_field": "#f5f5f5",
           "form_field_label": "#000000",
-          "product_price_sale": "#d63a2f"
+          "product_price_sale": "#5a121e"
         }
       },
       "scheme-f135f57d-69f6-4c1d-bd3a-40361420ed42": {
         "settings": {
-          "primary_accent": "#d63a2f",
+          "primary_accent": "#5a121e",
           "border": "#ffffff",
           "text": "#000000",
-          "background": "#f3eeea",
+          "background": "#ffffff",
           "secondary_background": "#f7f7f7",
-          "button": "#9f1d35",
+          "button": "#5a121e",
           "button_label": "#ffffff",
-          "secondary_button": "#9f1d35",
-          "secondary_button_border": "#9f1d35",
+          "secondary_button": "#5a121e",
+          "secondary_button_border": "#5a121e",
           "secondary_button_label": "#ffffff",
           "button_hover": "#000000",
           "button_label_hover": "#ffffff",
           "form_field": "#ffffff",
           "form_field_label": "#000000",
-          "product_price_sale": "#d63a2f"
+          "product_price_sale": "#5a121e"
         }
       },
       "scheme-0ae2adca-0469-4df1-81ce-5d2fc5a8ab3a": {
         "settings": {
-          "primary_accent": "#9f1d35",
+          "primary_accent": "#5a121e",
           "border": "#e6e6e6",
           "text": "#000000",
-          "background": "#fffff0",
+          "background": "#ffffff",
           "secondary_background": "#f7f7f7",
-          "button": "#9f1d35",
+          "button": "#5a121e",
           "button_label": "#ffffff",
-          "secondary_button": "#9f1d35",
-          "secondary_button_border": "#9f1d35",
+          "secondary_button": "#5a121e",
+          "secondary_button_border": "#5a121e",
           "secondary_button_label": "#ffffff",
           "button_hover": "#000000",
           "button_label_hover": "#ffffff",
           "form_field": "#f5f5f5",
           "form_field_label": "#000000",
-          "product_price_sale": "#d63a2f"
+          "product_price_sale": "#5a121e"
         }
       },
       "scheme-578f75db-c702-4c9a-8942-944b4f626aea": {
         "settings": {
-          "primary_accent": "#9f1d35",
+          "primary_accent": "#ffffff",
           "border": "#e6e6e6",
           "text": "#FFFFFF",
-          "background": "#9F1D35",
+          "background": "#5a121e",
           "secondary_background": "#f7f7f7",
-          "button": "#9f1d35",
-          "button_label": "#ffffff",
-          "secondary_button": "#9f1d35",
-          "secondary_button_border": "#9f1d35",
+          "button": "#ffffff",
+          "button_label": "#5a121e",
+          "secondary_button": "#5a121e",
+          "secondary_button_border": "#ffffff",
           "secondary_button_label": "#ffffff",
           "button_hover": "#000000",
           "button_label_hover": "#ffffff",
           "form_field": "#f5f5f5",
           "form_field_label": "#000000",
-          "product_price_sale": "#d63a2f"
+          "product_price_sale": "#ffffff"
         }
       }
     }
@@ -477,7 +477,7 @@
       "color_schemes": {
         "scheme-1": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#e6e6e6",
             "text": "#000000",
             "background": "#ffffff",
@@ -491,12 +491,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-2": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#c6bfb1",
             "text": "#000000",
             "background": "#f3eeea",
@@ -510,12 +510,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-3": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#f7f7f7",
             "text": "#000000",
             "background": "#f5f5f5",
@@ -529,12 +529,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-4": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#e6e6e6",
             "text": "#000000",
             "background": "#e8dcd0",
@@ -548,12 +548,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-inverse": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#ffffff",
             "text": "#ffffff",
             "background": "#000000",
@@ -567,12 +567,12 @@
             "button_label_hover": "#000000",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-6": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#c6bfb1",
             "text": "#000000",
             "background": "#f4e4e3",
@@ -586,12 +586,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-7": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#e6e6e6",
             "text": "#000000",
             "background": "#ffffff",
@@ -605,12 +605,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-8": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#e6e6e6",
             "text": "#000000",
             "background": "#efded9",
@@ -624,12 +624,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-9": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#e6e6e6",
             "text": "#000000",
             "background": "#ffffff",
@@ -643,12 +643,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-d3c4c0a8-8008-4fbe-9cb6-8b6689dfa03c": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#e6e6e6",
             "text": "#000000",
             "background": "#f6f6f6",
@@ -662,12 +662,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-f135f57d-69f6-4c1d-bd3a-40361420ed42": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#ffffff",
             "text": "#000000",
             "background": "#f3eeea",
@@ -681,7 +681,7 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         }
       }
@@ -769,7 +769,7 @@
       "color_schemes": {
         "scheme-1": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#e6e6e6",
             "text": "#000000",
             "background": "#ffffff",
@@ -783,12 +783,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-2": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#c6bfb1",
             "text": "#000000",
             "background": "#f3f0ec",
@@ -802,12 +802,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-3": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#e6e6e6",
             "text": "#000000",
             "background": "#f0eae3",
@@ -821,12 +821,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-4": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#c0bbb6",
             "text": "#000000",
             "background": "#ede8e2",
@@ -840,12 +840,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-inverse": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#ffffff",
             "text": "#ffffff",
             "background": "#000000",
@@ -859,12 +859,12 @@
             "button_label_hover": "#000000",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-6": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#c6bfb1",
             "text": "#ffffff",
             "background": "#86614d",
@@ -878,12 +878,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-7": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#e6e6e6",
             "text": "#000000",
             "background": "#ffffff",
@@ -897,12 +897,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-8": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#ffffff",
             "text": "#000000",
             "background": "#f8f4f1",
@@ -916,12 +916,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-9": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#e6e6e6",
             "text": "#000000",
             "background": "#ffffff",
@@ -935,12 +935,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-d3c4c0a8-8008-4fbe-9cb6-8b6689dfa03c": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#e6e6e6",
             "text": "#000000",
             "background": "#f8f4f1",
@@ -954,12 +954,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-f135f57d-69f6-4c1d-bd3a-40361420ed42": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#ffffff",
             "text": "#000000",
             "background": "#f3eeea",
@@ -973,7 +973,7 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         }
       }
@@ -1351,7 +1351,7 @@
       "color_schemes": {
         "scheme-1": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#ededed",
             "text": "#000000",
             "background": "#ffffff",
@@ -1365,12 +1365,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-2": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#c6bfb1",
             "text": "#ffffff",
             "background": "#6e331a",
@@ -1384,12 +1384,12 @@
             "button_label_hover": "#000000",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-3": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#e6e6e6",
             "text": "#000000",
             "background": "#f6f2ee",
@@ -1403,12 +1403,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-4": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#f7f7f7",
             "text": "#000000",
             "background": "#f5f5f5",
@@ -1422,12 +1422,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-inverse": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#ffffff",
             "text": "#ffffff",
             "background": "#000000",
@@ -1441,12 +1441,12 @@
             "button_label_hover": "#000000",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-6": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#f6f2ee",
             "text": "#ffffff",
             "background": "#582c19",
@@ -1460,7 +1460,7 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-7": {
@@ -1479,12 +1479,12 @@
             "button_label_hover": "#000000",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-8": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#e6e6e6",
             "text": "#000000",
             "background": "#ffffff",
@@ -1498,12 +1498,12 @@
             "button_label_hover": "#000000",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-9": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#ededed",
             "text": "#000000",
             "background": "#ffffff",
@@ -1517,7 +1517,7 @@
             "button_label_hover": "#ffffff",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-d3c4c0a8-8008-4fbe-9cb6-8b6689dfa03c": {
@@ -1536,12 +1536,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-f135f57d-69f6-4c1d-bd3a-40361420ed42": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#ffffff",
             "text": "#000000",
             "background": "#f3eeea",
@@ -1555,7 +1555,7 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         }
       }
@@ -1647,12 +1647,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-2": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#c6bfb1",
             "text": "#ffffff",
             "background": "#17431f",
@@ -1685,7 +1685,7 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-4": {
@@ -1704,12 +1704,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-inverse": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#ffffff",
             "text": "#ffffff",
             "background": "#000000",
@@ -1723,12 +1723,12 @@
             "button_label_hover": "#000000",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-6": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#e6e6e6",
             "text": "#000000",
             "background": "#ffffff",
@@ -1742,12 +1742,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-7": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#bdbaaf",
             "text": "#000000",
             "background": "#ece8db",
@@ -1761,12 +1761,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-8": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#e6e6e6",
             "text": "#000000",
             "background": "#FFFFFF",
@@ -1780,7 +1780,7 @@
             "button_label_hover": "#ffffff",
             "form_field": "#FFFFFF",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-9": {
@@ -1799,12 +1799,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-d3c4c0a8-8008-4fbe-9cb6-8b6689dfa03c": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#e6e6e6",
             "text": "#000000",
             "background": "#f6f6f6",
@@ -1818,12 +1818,12 @@
             "button_label_hover": "#ffffff",
             "form_field": "#f5f5f5",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         },
         "scheme-f135f57d-69f6-4c1d-bd3a-40361420ed42": {
           "settings": {
-            "primary_accent": "#d63a2f",
+            "primary_accent": "#5a121e",
             "border": "#ffffff",
             "text": "#000000",
             "background": "#f3eeea",
@@ -1837,7 +1837,7 @@
             "button_label_hover": "#ffffff",
             "form_field": "#ffffff",
             "form_field_label": "#000000",
-            "product_price_sale": "#d63a2f"
+            "product_price_sale": "#5a121e"
           }
         }
       }

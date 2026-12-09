@@ -319,7 +319,7 @@ product-info.section--padding {
   }
 }
 .product__inventory {
-  --status-color: #10a443;
+  --status-color: #5a121e;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;

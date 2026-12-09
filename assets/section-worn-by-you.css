@@ -68,7 +68,7 @@
   font-weight: var(--font-body-weight-bold, 600);
   text-align: center;
   white-space: nowrap;
-  background-color: var(--worn-by-you-button-background, #9f1d35);
+  background-color: var(--worn-by-you-button-background, #5a121e);
   color: var(--worn-by-you-button-color, #fff);
 }
 

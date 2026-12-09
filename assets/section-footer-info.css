@@ -51,7 +51,7 @@
 }
 .footer-info__rating-stars {
   gap: 0.2rem;
-  color: #d8a35c;
+  color: #5a121e;
 }
 .footer-info__rating-stars .icon-star {
   width: 1.4rem;
@@ -85,14 +85,14 @@
   height: 2rem;
 }
 .footer-info__social .social__link:hover {
-  background-color: var(--footer-info-accent, #d8a35c);
-  border-color: var(--footer-info-accent, #d8a35c);
+  background-color: var(--footer-info-accent, #5a121e);
+  border-color: var(--footer-info-accent, #5a121e);
   color: rgb(var(--color-background));
 }
 
 .footer-info__col-heading {
   margin: 0 0 1.6rem;
-  color: var(--footer-info-accent, #d8a35c);
+  color: var(--footer-info-accent, #5a121e);
   font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.08em;

@@ -83,8 +83,8 @@
 
 .index-template .tabs__nav-design-1 .tabs__tab[aria-selected="true"],
 .index-template .tabs__nav-design-1 .tabs__tab:hover {
-  background: #9F1D35 !important;
-  border-color: #9F1D35 !important;
+  background: #5a121e !important;
+  border-color: #5a121e !important;
   color: rgb(255,255,255) !important;
 }
 

@@ -367,7 +367,7 @@
         "description": "<p>Real customers. Real jewellery. Real outfits.</p>",
         "description_size": "text-base",
         "show_hover_button": true,
-        "button_background_color": "#9f1d35",
+        "button_background_color": "#5a121e",
         "button_text_color": "#ffffff",
         "image_ratio": "3/4",
         "columns_desktop": 3,

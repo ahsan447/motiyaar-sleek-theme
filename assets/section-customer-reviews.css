@@ -32,7 +32,7 @@
   }
 }
 .review-card__stars {
-  color: #c9a227;
+  color: #5a121e;
   gap: 0.2rem;
   margin-bottom: 1.2rem;
 }
@@ -72,11 +72,11 @@
 }
 
 .review-card__verified svg path {
-  fill: #44ae55;
+  fill: #5a121e;
 }
 
 .review-card__verified {
-  color: #44ae55;
+  color: #5a121e;
 }
 
 .review-card__verified .icon {
