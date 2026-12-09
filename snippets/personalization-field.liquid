@@ -18,6 +18,26 @@
     assign p_hint = 'Choose your initial'
     assign p_values = 'A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z' | split: ','
     assign p_class = 'personalization__options--letters'
+
+    # Products with an "Engraving" option: the initial is only asked for (and required) when Engraving = YES.
+    assign gate_ids = ''
+    assign gate_active = true
+    assign gate_option = product.options_with_values | where: 'name', 'Engraving' | first
+    if gate_option
+      assign gate_index = gate_option.position | minus: 1
+      for gv in product.variants
+        assign gv_value = gv.options[gate_index] | upcase
+        if gv_value == 'YES'
+          assign gate_ids = gate_ids | append: gv.id | append: ' '
+        endif
+      endfor
+      assign gate_ids = gate_ids | strip
+      assign current_id = product.selected_or_first_available_variant.id | append: ''
+      assign gate_list = gate_ids | split: ' '
+      unless gate_list contains current_id
+        assign gate_active = false
+      endunless
+    endif
   elsif p_type == 'month'
     assign p_label = 'Birth Month'
     assign p_hint = 'Choose your birth month'
@@ -27,6 +47,7 @@
 -%}
 {%- if p_label != blank -%}
   <style>
+    .personalization[hidden] { display: none; }
     .personalization { border: 0; padding: 0; margin: 0 0 2rem; min-width: 0; }
     .personalization__legend { display: flex; gap: 0.6rem; align-items: baseline; padding: 0; margin-bottom: 1rem; font-size: 1.4rem; }
     .personalization__legend strong { font-weight: 600; }
@@ -81,6 +102,8 @@
     data-prop="{{ p_label }}"
     data-hint="{{ p_hint }}"
     data-variant-ids="{{ product.variants | map: 'id' | join: ' ' }}"
+    {%- if gate_ids != blank %} data-active-variants="{{ gate_ids }}"{% endif %}
+    {%- if gate_active == false %} hidden data-inactive{% endif %}
   >
     <legend class="personalization__legend">
       <strong>{{ p_label }}:</strong>
@@ -101,7 +124,7 @@
         <div class="personalization__options {{ p_class }}" role="radiogroup" aria-label="{{ p_hint }}">
           {%- for v in p_values -%}
             <label class="personalization__option">
-              <input type="radio" name="properties[{{ p_label }}]" value="{{ v }}">
+              <input type="radio" name="properties[{{ p_label }}]" value="{{ v }}"{% if gate_active == false %} disabled{% endif %}>
               <span class="personalization__tile">{{ v }}</span>
             </label>
           {%- endfor -%}

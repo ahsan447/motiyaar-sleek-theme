@@ -27,6 +27,37 @@
       });
     }
 
+    function resetGroup(group) {
+      group.querySelectorAll('input[type="radio"]').forEach(function (r) { r.checked = false; });
+      group.classList.remove('has-error');
+      var err = group.querySelector('.personalization__error');
+      if (err) err.hidden = true;
+      var legend = group.querySelector('[data-personalization-selected]');
+      if (legend) { legend.textContent = 'Not selected'; legend.classList.remove('is-chosen'); }
+      var text = group.querySelector('[data-personalization-trigger-text]');
+      if (text) text.textContent = group.getAttribute('data-hint') || '';
+      var trigger = group.querySelector('[data-personalization-trigger]');
+      if (trigger) trigger.classList.remove('is-chosen');
+      setOpen(group, false);
+    }
+
+    // Engraving gate: on Heart/Round Initial Charm the initial is only used when Engraving = YES.
+    function applyGate(group, variantId) {
+      var allowed = group.getAttribute('data-active-variants');
+      if (!allowed) return;
+      var active = (' ' + allowed + ' ').indexOf(' ' + variantId + ' ') !== -1;
+      if (active) {
+        group.hidden = false;
+        group.removeAttribute('data-inactive');
+        group.querySelectorAll('input[type="radio"]').forEach(function (r) { r.disabled = false; });
+      } else {
+        resetGroup(group);
+        group.hidden = true;
+        group.setAttribute('data-inactive', '');
+        group.querySelectorAll('input[type="radio"]').forEach(function (r) { r.disabled = true; });
+      }
+    }
+
     function showError(group) {
       group.classList.add('has-error');
       var err = group.querySelector('.personalization__error');
@@ -50,6 +81,14 @@
 
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') closeAll(null);
+    });
+
+    // Variant changed (the theme updates the form's hidden id input and fires "change"): re-check the engraving gate.
+    document.addEventListener('change', function (event) {
+      var input = event.target;
+      if (!input.matches || !input.matches('form[action*="/cart/add"] input[name="id"]')) return;
+      var group = input.form && input.form.querySelector('[data-personalization][data-active-variants]');
+      if (group) applyGate(group, input.value);
     });
 
     // A value was chosen: show it, clear any error, close the dropdown.
@@ -83,6 +122,11 @@
           if (!idInput) return;
           group = document.querySelector('[data-personalization][data-variant-ids~="' + idInput.value + '"]');
           if (!group) return;
+          if (group.hasAttribute('data-inactive')) {
+            var stale = form.querySelector('input[data-personalization-copy]');
+            if (stale) stale.remove();
+            return;
+          }
           var chosen = valueOf(group);
           if (chosen) {
             var copy = form.querySelector('input[data-personalization-copy]') || document.createElement('input');
@@ -94,6 +138,8 @@
             return;
           }
         }
+
+        if (group.hasAttribute('data-inactive')) return;
 
         if (!valueOf(group)) {
           event.preventDefault();
